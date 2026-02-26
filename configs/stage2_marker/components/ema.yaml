@@ -1,0 +1,4 @@
+ema:
+  enabled: false
+  decay: 0.999
+  use_for_eval: true

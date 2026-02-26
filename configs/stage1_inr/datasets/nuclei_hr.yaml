@@ -1,0 +1,4 @@
+data:
+  data_root: /path/to/high_res_nuclei_masks
+  glob: "*.tif"
+  extract_instances: false

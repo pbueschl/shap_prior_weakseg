@@ -1,0 +1,9 @@
+inr:
+  checkpoint: /data/hdd1/paul/nuclei_agent/outputs_inr/lipschitz_reg/2026-02-19/14-21-48/checkpoints/best.pt
+  latent_dim: 16
+  hidden_dim: 128
+  num_layers: 4
+  num_freqs: 6
+  lipschitz: auto       # auto | true | false
+  strict: true          # strict checkpoint load
+  freeze: true          # freeze decoder weights

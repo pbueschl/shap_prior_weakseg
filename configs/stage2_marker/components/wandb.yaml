@@ -1,0 +1,5 @@
+wandb:
+  enabled: true
+  project: shape_prior_weakseg
+  entity: null
+  name: test_run

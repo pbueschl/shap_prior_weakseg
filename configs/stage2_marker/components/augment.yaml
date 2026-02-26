@@ -1,0 +1,13 @@
+augment:
+  enabled: true
+  prob: 0.5
+  rot90: true              # random 90-degree rotations in XY
+  flip_xy: true            # random XY flips
+  flip_z: false
+  detach_mask: true        # only used when param_enabled=false
+  weight: 0.02
+  param_enabled: true      # parameter-level equivariance
+  param_center_weight: 1.0
+  param_scale_weight: 0.2
+  param_latent_weight: 0.1
+  param_detach_ref: true

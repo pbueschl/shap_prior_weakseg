@@ -1,0 +1,10 @@
+debug:
+  enabled: true
+  every: 10
+  threshold: 0.5
+  extra_epochs: [1, 2, 3, 7, 15]
+  samples:
+    - split: train           # train | val
+      time_index: 100
+      sample_mode: fixed     # random | fixed | marker | stratified
+      fixed_origin: [8, 100, 100]

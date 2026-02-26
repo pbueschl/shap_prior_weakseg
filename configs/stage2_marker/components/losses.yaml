@@ -1,0 +1,35 @@
+losses:
+  union_mode: competition     # softmax | noisy_or | max | competition
+  union_tau: 0.1
+  union_bg_logit: 0.0
+  render_chunk: 200000
+  marker:
+    enabled: true
+    mode: direct              # soft | direct | match
+    matching: greedy          # greedy | hungarian (match mode)
+    weight: 1.0
+    cover_weight: 1.0         # soft mode
+    excl_weight: 0.5          # soft mode
+    pos_weight: 1.0           # direct/match
+    neg_weight: 1.0           # direct/match
+    center_weight: 0.2        # direct/match
+    cost_occ_weight: 1.0      # match mode
+    cost_dist_weight: 0.1     # match mode
+    tau: 0.1                  # soft mode
+    sigma: 0.0                # optional distance decay
+  entropy:
+    enabled: false
+    weight: 0.5
+    points: 2048
+  coverage:
+    enabled: false
+    weight: 0.1
+    target: 0.1
+  overlap_weight: 0.0
+  overlap_points: 2048
+  latent_l2_weight: 0.0
+  manifold_match_weight: 0.05
+  manifold_match_tau: 0.1
+  scale_band_weight: 0.05
+  scale_band_min: [0.02, 0.02, 0.02]
+  scale_band_max: [0.8, 0.8, 0.8]

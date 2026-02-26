@@ -1,0 +1,31 @@
+data:
+  name: ctc_weak             # dataset type: ctc_weak | verse | ...
+  data_root: /path/to/ctc    # dataset root
+  dataset: Fluo-N3DH-CE      # dataset name (CTC)
+  sequence: 01               # sequence id (CTC)
+  patch_size: [16, 128, 128] # Z,Y,X
+  spacing: [1.0, 0.126, 0.126] # Z,Y,X
+  split: train               # train | val | test
+  val_fraction: 0.1
+  use_silver: false          # load silver masks
+  use_gold: false            # load gold masks
+  use_tracking: true         # load tracking labels -> markers
+  require_silver: false      # drop frames without silver
+  cache_root: null           # default: _shape_prior_weakseg_cache under data_root
+  use_cache: true
+  cache_mmap: false          # true = mmap from disk, false = load into RAM
+  preload_cache: false       # true = preload cache into RAM (num_workers must be 0)
+  marker_sampling: patch     # patch | full
+  marker_pool_size: 0        # 0 disables pool
+  max_markers: 128
+  timing: false              # log dataset timing per sample
+  sample_mode: random        # random | fixed | marker | stratified | patch_cache
+  patch_cache_index: null    # required if sample_mode=patch_cache
+  fixed_origin: null         # required if sample_mode=fixed
+  fixed_marker_index: null   # optional marker index for marker mode
+  stratified_index: null     # required if sample_mode=stratified
+  stratified_bins: [0.05, 0.15]
+  stratified_ratios: [0.1, 0.2, 0.7]
+  stratified_epoch_samples: 0
+  max_samples: 0
+  train_indices: []

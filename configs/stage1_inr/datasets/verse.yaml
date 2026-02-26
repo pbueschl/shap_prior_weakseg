@@ -1,0 +1,4 @@
+data:
+  data_root: /path/to/verse/vertebra_masks
+  glob: "*.nii.gz"
+  extract_instances: true

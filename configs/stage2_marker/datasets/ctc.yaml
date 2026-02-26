@@ -1,0 +1,42 @@
+data:
+  name: ctc_weak
+  data_root: /data/hdd1/paul/miccai26/ctc
+  dataset: Fluo-N3DH-CE
+  sequence: 01
+  patch_size: [16, 128, 128]
+  spacing: [1.0, 0.126, 0.126]
+  sample_mode: patch_cache
+  patch_cache_index: null    # auto-resolve if null/auto
+  marker_pool_size: 16       # >0 uses precomputed marker_pool_*.npy at runtime (one point per instance from pool)
+
+precompute:
+  cache_root: /data/ssd0/paul/projects/miccai26/shape_prior_weakseg/data/_shape_prior_weakseg_cache           # defaults to data_root/_shape_prior_weakseg_cache/<dataset>/<sequence>
+  volumes:
+    enabled: true
+    include_silver: false
+    include_gold: false
+    include_tracking: true
+    include_markers: false   # markers_*.npy are not used by the dataset at runtime
+    marker_pool_size: 16     # >0 creates marker_pool_*.npy used when data.marker_pool_size > 0
+    workers: 8
+    derived:
+      enabled: false
+      ring_radius: [0, 10, 10]
+      pos_dilate_radius: [0, 0, 0]
+      bg_dilate_radius: [0, 10, 10]
+  patch_index:
+    enabled: true
+    patch_size: [16, 128, 128]
+    stride: [16, 128, 128]
+    cover_end: true
+  patch_cache:
+    enabled: true
+    patch_size: [16, 128, 128]
+    stride: [16, 128, 128]
+    num_samples: 0           # 0 = all
+    bins: [0.05, 0.15]
+    ratios: [0.1, 0.2, 0.7]
+    include_silver: false
+    include_gold: false
+    include_tracking: true
+    seed: 0
